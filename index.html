@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFC Digital Cards</title>
+<style>
+  :root{--accent1:#7c3aed;--accent2:#06b6d4;--bg:#0b0b12;--glass:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#f4f4f8;--muted:#9aa0ae}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+  body{min-height:100vh;background:var(--bg);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+  body::before,body::after{content:"";position:fixed;width:400px;height:400px;border-radius:50%;filter:blur(120px);opacity:.35}
+  body::before{background:var(--accent1);top:-100px;left:-100px}
+  body::after{background:var(--accent2);bottom:-100px;right:-100px}
+  h1{font-size:1.6rem;margin-bottom:6px;z-index:1}
+  p{color:var(--muted);margin-bottom:28px;z-index:1}
+  .grid{display:flex;flex-direction:column;gap:14px;width:100%;max-width:400px;z-index:1}
+  a{display:block;padding:18px 22px;border-radius:16px;background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(12px);color:var(--text);text-decoration:none;font-weight:600;transition:transform .18s,border-color .18s}
+  a:hover{transform:translateY(-3px);border-color:var(--accent2)}
+  a small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+</style>
+</head>
+<body>
+  <h1>NFC Digital Cards</h1>
+  <p>Pick a card</p>
+  <div class="grid">
+    <a href="jitu/">Jitu Magar <small>Tap to view card</small></a>
+    <a href="card2/">Person Two <small>Tap to view card</small></a>
+    <!-- Add more: copy a folder like "jitu", rename it, edit its index.html, then add a line here -->
+  </div>
+</body>
+</html>
