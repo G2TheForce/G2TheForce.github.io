@@ -35,3 +35,16 @@ Open the card's `index.html` and edit the `PROFILE` and `LINKS` sections near th
 2. Edit its `index.html` PROFILE/LINKS.
 3. Add a line to the root `index.html` grid: `<a href="sita/">Sita ...</a>`
 4. Upload the new folder to GitHub (Add file → Upload files).
+
+## Profile Studio — make a new client profile in minutes
+
+Open **https://g2theforce.github.io/studio/** (hidden from Google).
+
+1. Fill in the form: name, photo, phone, socials, about, YouTube links, reels (paste the link and add a cover screenshot), theme. The phone on the right updates live.
+2. Check the **page link** (e.g. `sita-rai`). This becomes `https://g2theforce.github.io/sita-rai/`. Never change it after the card is written.
+3. Click **⚡ Publish**. The first time, click **⚙** and paste a GitHub fine-grained token with *Contents: Read and write* on this repo only. It stays in your browser.
+   No token? Click **⬇ Download HTML** and upload it as `sita-rai/index.html` on GitHub.
+4. Wait about a minute, tap **Copy** next to the link and write it to the NFC card. **▦ Card QR** saves a print-ready QR for the back of the card.
+5. To edit later: **Open… → Load from GitHub** with the page link, change things, Publish again.
+
+Every studio page keeps its own data inside it, so it can always be reopened and edited in the studio. Drafts autosave in your browser.
