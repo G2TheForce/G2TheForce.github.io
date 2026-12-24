@@ -162,7 +162,15 @@ dialog form{display:grid;gap:12px}
         <label>Instagram <input type="url" data-k="s.instagram" placeholder="https://instagram.com/…"></label>
         <label>LinkedIn <input type="url" data-k="s.linkedin" placeholder="https://linkedin.com/in/…"></label>
         <label>X / Twitter <input type="url" data-k="s.x" placeholder="https://x.com/…"></label>
+        <label>Tumblr <input type="url" data-k="s.tumblr" placeholder="https://….tumblr.com"></label>
       </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><b>04b</b>Other links</legend>
+      <label>One per line: <span class="mono">label | link</span>
+        <textarea data-k="linksText" spellcheck="false" placeholder="Radio Deshbyapi — listen live | https://zeno.fm/radio/…&#10;Company website | https://…"></textarea></label>
+      <p class="hint">Shown as big tap buttons. Radio, podcast, shop or any other link.</p>
     </fieldset>
 
     <fieldset>
@@ -288,10 +296,18 @@ h1{margin:0;font:800 clamp(36px,10vw,54px)/1.04 Sora,sans-serif;letter-spacing:-
 .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--a1)) 12%,transparent);color:var(--c,var(--a1))}
 .contact{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font:13px/1.5 "JetBrains Mono",monospace;color:var(--mute)}
 .contact a{color:#CFE3F5;overflow-wrap:anywhere}
-.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
 .ch a{display:grid;place-items:center;min-height:72px;border-radius:16px;background:var(--panel2);border:1px solid var(--line2);transition:transform .15s,box-shadow .2s,border-color .2s}
 .ch a:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:0 10px 30px -12px var(--c)}
 .ch svg{width:30px;height:30px}
+.lk{display:grid;gap:10px}
+.lk a{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;border-radius:16px;background:var(--panel2);border:1px solid var(--line2);transition:border-color .2s,background .2s,transform .15s}
+.lk a:hover{border-color:var(--line);background:color-mix(in srgb,var(--a1) 6%,transparent)}.lk a:active{transform:scale(.985)}
+.lt{flex:1;display:grid;line-height:1.3}.lt b{font:600 15.5px Inter,sans-serif;color:#E6EEF9}.lt small{font:12px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
+.go{color:var(--a1);font-size:18px}
+.onair{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:rgba(255,59,92,.12);color:#FF6B85;font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.onair i{width:7px;height:7px;border-radius:50%;background:#FF3B5C;animation:ping2 1.6s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(255,59,92,.7)}70%{box-shadow:0 0 0 7px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
 .about h3{margin:0 0 8px;font:700 22px/1.25 Sora,sans-serif;background:linear-gradient(90deg,var(--a3),color-mix(in srgb,var(--a3) 40%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
 .about p{margin:0;color:#B9C6DC;white-space:pre-line}
 .sub{margin:18px 0 10px;font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
@@ -349,6 +365,7 @@ function runtime() {
     user: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
     share: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4M12 2v13"/></svg>',
     link: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+    radio: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg>',
     play: '<span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>'
   };
   const SOC = {
@@ -357,6 +374,7 @@ function runtime() {
     tiktok: ["TikTok", "#3BE8FF", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.3 3.6v11.2a3.3 3.3 0 1 1-3.3-3.3" fill="none" stroke="#FF2D6F" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 3v11.2a3.3 3.3 0 1 1-3.3-3.3M14.5 3c.4 2.4 2 4 4.5 4.3" fill="none" stroke="#3BE8FF" stroke-width="2.4" stroke-linecap="round"/><path d="M14.5 3v11.2a3.3 3.3 0 1 1-3.3-3.3M14.5 3c.4 2.4 2 4 4.5 4.3" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>'],
     instagram: ["Instagram", "#FF4FA3", '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB627"/><stop offset=".5" stop-color="#FF2D6F"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="url(#igg)" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#igg)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#FF2D6F"/></svg>'],
     linkedin: ["LinkedIn", "#2F9BFF", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#2F7BFF"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13.5c0-2 1.2-3.5 3-3.5s2.8 1.2 2.8 3.4V17" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'],
+    tumblr: ["Tumblr", "#5B7BA8", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#36465D"/><path d="M13.4 6v2.8h2.6v2.2h-2.6v3.4c0 .9.4 1.3 1.2 1.3h1.4V18h-2c-2 0-3-1.1-3-3.1V11H9.6V9.3c1.3-.4 2-1.4 2.2-3.3z" fill="#fff"/></svg>'],
     x: ["X", "#E6EDF7", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="#E6EDF7" stroke-width="2.4" stroke-linecap="round"/></svg>']
   };
 
@@ -389,6 +407,13 @@ ${acts.length ? `<nav class="dock" aria-label="Contact options" style="grid-temp
 <div class="contact">${digits ? `<a href="tel:+${digits}">${esc(D.phone)}</a>` : ""}${D.email ? `<a href="mailto:${esc(D.email)}">${esc(D.email)}</a>` : ""}</div></section>`;
 
   if (socials.length) h += `<section class="panel rise" aria-label="Channels"><p class="lbl"><b>${num()}</b>Channels</p><div class="ch">${socials.map(k => `<a href="${safe(D.s[k])}" target="_blank" rel="noopener" aria-label="${SOC[k][0]}" style="--c:${SOC[k][1]}">${SOC[k][2]}</a>`).join("")}</div></section>`;
+
+  const links = (D.links || []).filter(l => safe(l.url));
+  if (links.length) h += `<section class="panel rise" aria-label="Links"><p class="lbl"><b>${num()}</b>Links</p><div class="lk">${links.map(l => {
+    const radio = /zeno\.fm|radio|stream|fm\b/i.test(l.url + " " + l.label);
+    const host = String(l.url).replace(/^https?:\/\/(www\.)?/i, "").split("/")[0];
+    return `<a href="${safe(l.url)}" target="_blank" rel="noopener"><span class="ico">${radio ? ic.radio : ic.web}</span><span class="lt"><b>${esc(l.label)}</b><small>${esc(host)}</small></span>${radio ? '<span class="onair"><i></i>Live</span>' : '<span class="go" aria-hidden="true">↗</span>'}</a>`;
+  }).join("")}</div></section>`;
 
   if (D.aboutTitle || D.about) h += `<section class="panel about rise" aria-label="About"><p class="lbl"><b>${num()}</b>About</p>${D.aboutTitle ? `<h3>${esc(D.aboutTitle)}</h3>` : ""}${D.about ? `<p>${esc(D.about)}</p>` : ""}</section>`;
 
@@ -489,15 +514,15 @@ function OWNER_HOST() { return gh.repo.toLowerCase() === (gh.owner + ".github.io
 
 const BLANK = { slug: "", prefix: "", first: "", last: "", roles: "", location: "", chip: "Digital profile", motto: "",
   photo: "", photoY: 20, phone: "", email: "", whatsapp: true, viber: false, website: "",
-  s: { youtube: "", facebook: "", tiktok: "", instagram: "", linkedin: "", x: "" },
-  aboutTitle: "", about: "", yt: [], reels: [], theme: "neon" };
+  s: { youtube: "", facebook: "", tiktok: "", instagram: "", linkedin: "", x: "", tumblr: "" },
+  links: [], aboutTitle: "", about: "", yt: [], reels: [], theme: "neon" };
 let D = structuredClone(BLANK);
 let loadedSlug = null;     // slug this draft was opened from (for overwrite checks)
 let overwriteOk = null;    // slug the user agreed to overwrite
 
 /* --- form <-> data --- */
 const fields = [...document.querySelectorAll("[data-k]")];
-const getK = k => k === "ytText" ? (D.yt || []).map(v => [`https://youtu.be/${v.id}`, v.title || "", v.dur || ""].join(" | ").replace(/( \| )+$/, "")).join("\n")
+const getK = k => k === "linksText" ? (D.links || []).map(l => l.label + " | " + l.url).join("\n") : k === "ytText" ? (D.yt || []).map(v => [`https://youtu.be/${v.id}`, v.title || "", v.dur || ""].join(" | ").replace(/( \| )+$/, "")).join("\n")
   : k.startsWith("s.") ? (D.s || {})[k.slice(2)] : D[k];
 function fill() {
   fields.forEach(el => { const v = getK(el.dataset.k); if (el.type === "checkbox") el.checked = !!v; else el.value = v == null ? "" : v; });
@@ -509,6 +534,7 @@ const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-
 fields.forEach(el => el.addEventListener("input", () => {
   const k = el.dataset.k, val = el.type === "checkbox" ? el.checked : el.value;
   if (k === "ytText") D.yt = parseYT(val);
+  else if (k === "linksText") D.links = String(val).split("\n").map(l => { const i = l.lastIndexOf("|"); const label = (i < 0 ? "" : l.slice(0, i)).trim(), url = (i < 0 ? l : l.slice(i + 1)).trim(); return url ? { label: label || url.replace(/^https?:\/\//, ""), url } : null; }).filter(Boolean).slice(0, 10);
   else if (k.startsWith("s.")) D.s[k.slice(2)] = val.trim();
   else if (k === "photoY") { D.photoY = Number(val); $("phPrev").style.backgroundPosition = `50% ${val}%`; }
   else if (k === "slug") { D.slug = slugify(val); if (el.value !== D.slug && document.activeElement !== el) el.value = D.slug; }
